@@ -264,15 +264,15 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Название компании из <see cref="AssemblyCompanyAttribute"/> либо <c>dRz</c>, если атрибут отсутствует.</value>
         public string Company { get; }
 
+        /// <summary>Возвращает товарный знак, указанный для сборки.</summary>
+        /// <value>Значение <see cref="AssemblyTrademarkAttribute"/> либо <c>doctorRaz</c>, если атрибут отсутствует.</value>
         public string Trademark { get; }
 
-        /// <summary>
-        /// "Полное Имя" сборки, используется для показа в заголовках диалогов, окон, сообщений
-        /// </summary>
+        /// <summary>Возвращает полное имя сборки, сформированное средой выполнения.</summary>
         /// <value>Полное имя сборки, включающее сведения, предоставленные средой выполнения.</value>
         public string AssembleFullName { get; }
 
-        /// <summary>Возвращает директорию сборки.</summary>
+        /// <summary>Возвращает каталог, содержащий файл сборки.</summary>
         /// <value>Директория сборки.</value>
         public string AssemblyDirectory { get; }
 
@@ -280,8 +280,8 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Полный путь к сборке.</value>
         public string AssemblyPath { get; }
 
-        /// <summary>Возвращает дату-время компиляции сборки.</summary>
-        /// <value>Дата-время компиляции сборки.</value>
+        /// <summary>Возвращает оценку даты и времени сборки.</summary>
+        /// <value>Дата вычисляется по компонентам версии сборки, если они соответствуют формату автоматической версии .NET. Иначе используется время последнего изменения файла; если оно недоступно — текущее время UTC.</value>
         public DateTime BuildDate => _buildDate ??= ComputeBuildDate(_assembly, out _isAutoVersion);
 
         /// <summary>Возвращает информацию о копирайте.</summary>
@@ -296,21 +296,20 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Имя файла сборки без расширения.</value>
         public string FileName { get; }
 
-        /// <summary>Возвращает AssemblyFileVersionAttribute.</summary>
+        /// <summary>Возвращает значение атрибута <see cref="AssemblyFileVersionAttribute"/>.</summary>
+        /// <value>Версия файла сборки либо <c>Unknown</c>, если атрибут отсутствует.</value>
         public string FileVersion => _fileVersion ??= _assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version ?? "Unknown";
 
         /// <summary>Указывает, найден ли файл пакета с именем, начинающимся с имени продукта и точки.</summary>
         /// <value><see langword="true"/>, если файл пакета найден; иначе <see langword="false"/>.</value>
         public bool HasPackage => PackageFileName != null;
 
-        /// <summary>
-        /// Определяет, подтверждено ли локальное расположение основной сборки аддона.
-        /// </summary>
+        /// <summary>Определяет, подтверждено ли локальное расположение основной сборки аддона.</summary>
+        /// <value><see langword="true"/>, если путь достоверно определён как локальный; <see langword="false"/>, если путь сетевой или тип расположения определить не удалось.</value>
         public bool IsNotNetworkPath { get; }
 
-        /// <summary>
-        /// Определяет, находится ли аддон в каталоге продукта.
-        /// </summary>
+        /// <summary>Определяет, подтверждено ли размещение аддона в каталоге продукта.</summary>
+        /// <value><see langword="true"/>, если найденный файл пакета расположен непосредственно в родительском каталоге сборки, а имя этого каталога начинается с имени продукта; иначе <see langword="false"/>.</value>
         public bool IsProductDirectory { get; }
 
         /// <summary>Возвращает код CAD-хоста из метаданных сборки.</summary>
@@ -321,15 +320,17 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Значение метаданных <c>HostFamily</c> либо пустая строка, если оно не задано.</value>
         public string HostFamily { get; }
 
-        /// <summary>Возвращает AssemblyInformationalVersionAttribute.</summary>
+        /// <summary>Возвращает значение атрибута <see cref="AssemblyInformationalVersionAttribute"/>.</summary>
+        /// <value>Информационная версия сборки либо <c>Unknown</c>, если атрибут отсутствует.</value>
         public string InformationalVersion => _informationalVersion ??= _assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
                   ?? "Unknown";
 
-        /// <summary>Возвращает версию установленной сборки.</summary>
-        /// <value>версия сборки.</value>
+        /// <summary>Возвращает версию сборки, записанной в файле по пути <see cref="AssemblyPath"/>.</summary>
+        /// <value>Версия файла; может отличаться от <see cref="RunningVersion"/>, если файл заменён после загрузки сборки.</value>
         public Version InstalledVersion => AssemblyName.GetAssemblyName(AssemblyPath).Version ?? new Version(0, 0);
 
-        /// <summary>Признак, что дата сборки получена из версии.</summary>
+        /// <summary>Определяет, была ли дата сборки вычислена по компонентам версии сборки.</summary>
+        /// <value><see langword="true"/>, если дата получена из версии; иначе <see langword="false"/>.</value>
         public bool IsAutoVersion
         {
             get
@@ -352,24 +353,24 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Каталог, содержащий файл пакета, если расположение подтверждено; иначе каталог сборки.</value>
         public string PackageDirectory { get; }
 
-        /// <summary>Возвращает имя файла package.</summary>
-        /// <value>Имя файла package.</value>
+        /// <summary>Возвращает имя найденного файла пакета.</summary>
+        /// <value>Имя файла с расширением <c>.package</c> либо <see langword="null"/>, если файл пакета не найден.</value>
         public string? PackageFileName { get; }
 
         /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
-        /// <value>Идентификатор лицензируемого продукта или <see langword="string.Empty"/>, если метаданные не заданы в настройках проекта.</value>
+        /// <value>Значение метаданных <c>LicenseProduct</c> либо пустая строка, если метаданные не заданы.</value>
         public string LicenseProduct => GetMetadata(AssemblyMetadataKeys.LicenseProduct, string.Empty);
 
-        /// <summary>Gets the contact email.</summary>
-        /// <value>The contact email.</value>
+        /// <summary>Возвращает контактный адрес электронной почты из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>ContactEmail</c> либо пустая строка, если оно не задано.</value>
         public string ContactEmail => GetMetadata(AssemblyMetadataKeys.ContactEmail, string.Empty);
 
-        /// <summary>Gets the support email.</summary>
-        /// <value>The support email.</value>
+        /// <summary>Возвращает адрес электронной почты службы поддержки из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>SupportEmail</c> либо пустая строка, если оно не задано.</value>
         public string SupportEmail => GetMetadata(AssemblyMetadataKeys.SupportEmail, string.Empty);
 
-        /// <summary>Gets the vendor email.</summary>
-        /// <value>The vendor email.</value>
+        /// <summary>Возвращает адрес электронной почты поставщика из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>VendorEmail</c> либо пустая строка, если оно не задано.</value>
         public string VendorEmail => GetMetadata(AssemblyMetadataKeys.VendorEmail, string.Empty);
 
         /// <summary>Возвращает название продукта из <see cref="AssemblyProductAttribute"/> либо из имени файла сборки.</summary>
@@ -386,7 +387,8 @@ namespace dRz.Infrastructure.Infrastructure
         /// <summary>Возвращает заголовок сборки из <see cref="AssemblyTitleAttribute"/> либо имя файла сборки.</summary>
         public string ProductTitle => _productTitle ??= _assembly.GetCustomAttribute<AssemblyTitleAttribute>()?.Title ?? FileName;
 
-        /// <summary>Возвращает Product v.RunningVersion.</summary>
+        /// <summary>Возвращает краткий заголовок продукта с версией.</summary>
+        /// <value>Название продукта и основные компоненты версии сборки в формате <c>Название v.Мажор.Минор.Сборка</c>.</value>
         public string ProductTitlePrefix { get; }
 
         /// <summary>Возвращает URL репозитория проекта.</summary>
@@ -459,10 +461,10 @@ namespace dRz.Infrastructure.Infrastructure
             return _metadata.TryGet(key, out value);
         }
 
-        /// <summary>Computes the build date.</summary>
-        /// <param name="assembly">The assembly.</param>
-        /// <param name="isAuto">if set to <c>true</c> [is automatic].</param>
-        /// <returns></returns>
+        /// <summary>Вычисляет дату сборки по версии сборки или по времени изменения файла.</summary>
+        /// <param name="assembly">Сборка, для которой определяется дата.</param>
+        /// <param name="isAuto"><see langword="true"/>, если дата вычислена по компонентам версии; иначе <see langword="false"/>.</param>
+        /// <returns>Определённая дата и время в UTC.</returns>
         private DateTime ComputeBuildDate(Assembly assembly, out bool isAuto)
         {
             Version? version = assembly.GetName().Version;
@@ -494,11 +496,9 @@ namespace dRz.Infrastructure.Infrastructure
             return DateTime.UtcNow;
         }
 
-        /// <summary>
-        /// Extracts the product prefix.
-        /// </summary>
-        /// <param name="fileName">Name of the file.</param>
-        /// <returns></returns>
+        /// <summary>Извлекает префикс продукта из имени файла сборки.</summary>
+        /// <param name="fileName">Имя файла без расширения.</param>
+        /// <returns>Часть имени до первой точки либо исходное имя, если точка отсутствует.</returns>
         private string ExtractProductPrefix(string fileName)
         {
             int dotIndex = fileName.IndexOf('.');
@@ -507,7 +507,10 @@ namespace dRz.Infrastructure.Infrastructure
                 : fileName;
         }
 
-        //получаем путь к папке ROOT с аддоном, ищем в ней все пакеты
+        /// <summary>Ищет файл пакета с именем, начинающимся с имени продукта и точки, в каталоге сборки и его родительском каталоге.</summary>
+        /// <param name="startDirectory">Каталог, содержащий сборку.</param>
+        /// <param name="packageName">Имя продукта, используемое как префикс имени файла пакета.</param>
+        /// <returns>Найденный файл пакета или <see langword="null"/>, если подходящий файл отсутствует.</returns>
         private FileInfo? FindPackageFile(string startDirectory, string packageName)
         {
             string prefix = packageName + ".";
@@ -537,11 +540,9 @@ namespace dRz.Infrastructure.Infrastructure
             return null;// parent?.FullName ?? current.FullName;
         }
 
-        /// <summary>
-        /// Tries the get build date.
-        /// </summary>
-        /// <param name="version">The version.</param>
-        /// <returns></returns>
+        /// <summary>Пытается вычислить дату сборки из компонентов версии в формате автоматической версии .NET.</summary>
+        /// <param name="version">Версия сборки.</param>
+        /// <returns>Вычисленная дата UTC либо <see langword="null"/>, если версия не соответствует ожидаемому формату или дата некорректна.</returns>
         private DateTime? TryGetBuildDate(Version version)
         {
             if (version == null || version.Build < 0 || version.Revision < 0)
