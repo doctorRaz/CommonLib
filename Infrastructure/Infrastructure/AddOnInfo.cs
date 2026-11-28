@@ -253,11 +253,19 @@ namespace dRz.Infrastructure.Infrastructure
             uint ucchMax);
 
         /// <summary>Возвращает каталог общих данных компании.</summary>
-        /// <value>Каталог для данных, общих для всех продуктов компании.</value>
+        /// <value>
+        /// Каталог для данных, общих для всех продуктов компании, внутри
+        /// <see cref="Environment.SpecialFolder.ApplicationData"/>.
+        /// Если стандартный каталог недоступен и возвращён пустой путь, используется временный каталог.
+        /// </value>
         public string CompanyDataDirectory { get; }
 
         /// <summary>Возвращает каталог данных текущего продукта.</summary>
-        /// <value>Каталог для данных, относящихся к текущему продукту.</value>
+        /// <value>
+        /// Каталог продукта внутри <see cref="CompanyDataDirectory"/>.
+        /// Корневой каталог берётся из <see cref="Environment.SpecialFolder.ApplicationData"/>;
+        /// если он недоступен и возвращён пустой путь, используется временный каталог.
+        /// </value>
         public string ProductDataDirectory { get; }
 
         /// <summary>Возвращает название компании — разработчика сборки.</summary>
@@ -273,11 +281,11 @@ namespace dRz.Infrastructure.Infrastructure
         public string AssembleFullName { get; }
 
         /// <summary>Возвращает каталог, содержащий файл сборки.</summary>
-        /// <value>Директория сборки.</value>
+        /// <value>Каталог сборки; пустая строка, если <see cref="Assembly.Location"/> не содержит путь.</value>
         public string AssemblyDirectory { get; }
 
         /// <summary>Возвращает полный путь к сборке.</summary>
-        /// <value>Полный путь к сборке.</value>
+        /// <value>Путь из <see cref="Assembly.Location"/>; пустая строка, если среда выполнения не предоставляет расположение сборки.</value>
         public string AssemblyPath { get; }
 
         /// <summary>Возвращает оценку даты и времени сборки.</summary>
@@ -326,7 +334,11 @@ namespace dRz.Infrastructure.Infrastructure
                   ?? "Unknown";
 
         /// <summary>Возвращает версию сборки, записанной в файле по пути <see cref="AssemblyPath"/>.</summary>
-        /// <value>Версия файла; может отличаться от <see cref="RunningVersion"/>, если файл заменён после загрузки сборки.</value>
+        /// <value>Версия файла на диске; может отличаться от <see cref="RunningVersion"/>, если файл заменён после загрузки сборки.</value>
+        /// <exception cref="ArgumentException"><see cref="AssemblyPath"/> пуст или не является допустимым путём.</exception>
+        /// <exception cref="IOException">Файл сборки недоступен для чтения.</exception>
+        /// <exception cref="UnauthorizedAccessException">Нет доступа к файлу сборки.</exception>
+        /// <exception cref="BadImageFormatException">Файл не является допустимой сборкой .NET.</exception>
         public Version InstalledVersion => AssemblyName.GetAssemblyName(AssemblyPath).Version ?? new Version(0, 0);
 
         /// <summary>Определяет, была ли дата сборки вычислена по компонентам версии сборки.</summary>
@@ -395,11 +407,11 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Значение метаданных <c>RepositoryUrl</c> либо URL репозитория GitHub, сформированный по имени продукта.</value>
         public string RepositoryUrl { get; }
 
-        /// <summary>Возвращает версию загруженной сборки.</summary>
-        /// <value>версия сборки.</value>
+        /// <summary>Возвращает версию загруженной сборки, полученную из её идентификатора.</summary>
+        /// <value>Версия загруженной сборки; не отражает версию файла, который в данный момент находится на диске.</value>
         public Version RunningVersion { get; }
 
-        /// <summary>Получает значение метаданных сборки по ключу.</summary>
+        /// <summary>Получает значение метаданных сборки по ключу без учёта регистра.</summary>
         /// <param name="key">Ключ метаданных.</param>
         /// <returns>Значение метаданных или <see langword="null"/>, если ключ отсутствует.</returns>
         public string? GetMetadata(string key)
@@ -407,7 +419,7 @@ namespace dRz.Infrastructure.Infrastructure
             return _metadata.Get(key);
         }
 
-        /// <summary>Получает значение метаданных по ключу либо значение по умолчанию.</summary>
+        /// <summary>Получает значение метаданных по ключу без учёта регистра либо значение по умолчанию.</summary>
         /// <param name="key">Ключ метаданных.</param>
         /// <param name="defaultValue">Значение, возвращаемое, если ключ отсутствует.</param>
         /// <returns>Найденное значение или <paramref name="defaultValue"/>.</returns>
@@ -452,7 +464,7 @@ namespace dRz.Infrastructure.Infrastructure
             return $"{Product} v{RunningVersion}({BuildDate:dd.MM.yyyy}); assembly: {FileName}; [{InformationalVersion}]";
         }
 
-        /// <summary>Пытается получить значение метаданных сборки по ключу.</summary>
+        /// <summary>Пытается получить значение метаданных сборки по ключу без учёта регистра.</summary>
         /// <param name="key">Ключ метаданных.</param>
         /// <param name="value">При успехе содержит найденное значение; иначе <see langword="null"/>.</param>
         /// <returns><see langword="true"/>, если ключ найден; иначе <see langword="false"/>.</returns>
