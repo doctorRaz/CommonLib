@@ -60,9 +60,11 @@ namespace dRz.Infrastructure.Infrastructure
         }
 
         /// <summary>Возвращает ключи всех сохранённых метаданных.</summary>
+        /// <value>Коллекция ключей метаданных.</value>
         public IEnumerable<string> Keys => _metadata.Keys;
 
         /// <summary>Возвращает все пары «ключ — значение» метаданных.</summary>
+        /// <value>Коллекция пар ключей и значений.</value>
         public IEnumerable<KeyValuePair<string, string>> Items => _metadata;
     }
 }
