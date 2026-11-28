@@ -6,8 +6,6 @@ namespace dRz.Abstractions.Infrastructure
     /// <summary>Информация о сборке </summary>
     public interface IAddOnInfo : IStringConvertible
     {
-        #region Public Properties
-
         /// <summary>Возвращает каталог общих данных компании.</summary>
         /// <value>Каталог для данных, общих для всех продуктов компании.</value>
         string CompanyDataDirectory { get; }
@@ -98,6 +96,10 @@ namespace dRz.Abstractions.Infrastructure
         /// <summary>Признак, что дата сборки получена из версии.</summary>
         bool IsAutoVersion { get; }
 
+        /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
+        /// <value>Идентификатор лицензируемого продукта или <see langword="null"/>, если метаданные не заданы.</value>
+        string? LicenseProduct { get; }
+
         /// <summary>Возвращает AssemblyProductAttribute.</summary>
         string Product { get; }
 
@@ -154,7 +156,5 @@ namespace dRz.Abstractions.Infrastructure
         /// Попытаться получить значение метаданных.
         /// </summary>
         bool TryGetMetadata(string key, out string? value);
-
-        #endregion Public Properties
     }
 }

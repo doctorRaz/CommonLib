@@ -72,6 +72,8 @@ namespace dRz.Test.Console.Updater
 
             FakeCAD fakeCad = new FakeCAD();
 
+            fakeCad._msg.InfoMessage($"LicenseProduct: {fakeCad._addonInfo.LicenseProduct}");
+
             fakeCad.SelectShowCommandInfoOnStartup();
             fakeCad.SelectUpdateMode();
             fakeCad.SelectUpdateCheckInterval();

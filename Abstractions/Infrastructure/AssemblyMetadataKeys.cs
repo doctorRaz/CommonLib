@@ -29,6 +29,9 @@
         /// <summary>Имя поставщика продукта.</summary>
         public const string Vendor = nameof(Vendor);
 
+        /// <summary>Идентификатор лицензируемого продукта.</summary>
+        public const string LicenseProduct = nameof(LicenseProduct);
+
         /// <summary>URL репозитория исходного кода, определённый SDK.</summary>
         public const string RepositoryUrl = nameof(RepositoryUrl);
     }
