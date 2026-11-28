@@ -134,7 +134,8 @@ namespace dRz.Infrastructure.Infrastructure
         //public string RamTotalGb => _ramTotal ??= GetRamTotal();
         /// <summary>
         /// Возвращает общий объём оперативной памяти в гигабайтах в текстовом формате.
-        /// Если WMI недоступен или не возвращает числовое значение, результатом будет <c>0.0 GB</c>.
+        /// Если WMI недоступен или не возвращает числовое значение, возвращается нулевой объём памяти
+        /// с одним знаком после десятичного разделителя.
         /// </summary>
         public string RamTotalGb => _ramTotal.Value;
 
