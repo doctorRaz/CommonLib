@@ -98,6 +98,10 @@ namespace dRz.Abstractions.Infrastructure
         /// <summary>Признак, что дата сборки получена из версии.</summary>
         bool IsAutoVersion { get; }
 
+        /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
+        /// <value>Идентификатор лицензируемого продукта или <see langword="null"/>, если метаданные не заданы.</value>
+        string? LicensedProduct { get; }
+
         /// <summary>Возвращает AssemblyProductAttribute.</summary>
         string Product { get; }
 
