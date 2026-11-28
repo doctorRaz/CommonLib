@@ -19,8 +19,10 @@ namespace dRz.Abstractions.Settings
         int UpdateCheckIntervalDays { get; set; }
 
         /// <summary>
-        /// Время последней успешно завершённой проверки/операции обновления в UTC.
-        /// Не обновляется при ошибке, отмене или блокировке обновления из-за сетевого расположения.
+        /// Время последней проверки или попытки обновления в UTC.
+        /// Обновляется для всех результатов, кроме <see cref="UpdateResult.Failed"/> и
+        /// <see cref="UpdateResult.Cancelled"/>. В частности, результат
+        /// <see cref="UpdateResult.NetworkPath"/> также обновляет это значение.
         /// </summary>
         DateTime? LastCheck { get; set; }
 
