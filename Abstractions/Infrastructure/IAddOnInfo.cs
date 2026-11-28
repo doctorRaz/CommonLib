@@ -79,6 +79,18 @@ namespace dRz.Abstractions.Infrastructure
         /// <value>Копирайт.</value>
         string Copyright { get; }
 
+        /// <summary>Gets the contact email.</summary>
+        /// <value>The contact email.</value>
+        string ContactEmail { get; }
+
+        /// <summary>Gets the support email.</summary>
+        /// <value>The support email.</value>
+        string SupportEmail { get; }
+
+        /// <summary>Gets the vendor email.</summary>
+        /// <value>The vendor email.</value>
+        string VendorEmail { get; }
+
         /// <summary>Возвращает описание сборки.</summary>
         /// <value>The description.</value>
         string Description { get; }
@@ -98,7 +110,7 @@ namespace dRz.Abstractions.Infrastructure
 
         /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
         /// <value>Идентификатор лицензируемого продукта или <see langword="null"/>, если метаданные не заданы.</value>
-        string? LicenseProduct { get; }
+        string LicenseProduct { get; }
 
         /// <summary>Возвращает AssemblyProductAttribute.</summary>
         string Product { get; }

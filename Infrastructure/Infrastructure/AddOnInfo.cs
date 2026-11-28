@@ -358,7 +358,19 @@ namespace dRz.Infrastructure.Infrastructure
 
         /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
         /// <value>Идентификатор лицензируемого продукта или <see langword="string.Empty"/>, если метаданные не заданы в настройках проекта.</value>
-        public string? LicenseProduct => GetMetadata(AssemblyMetadataKeys.LicenseProduct, string.Empty);
+        public string LicenseProduct => GetMetadata(AssemblyMetadataKeys.LicenseProduct, string.Empty);
+
+        /// <summary>Gets the contact email.</summary>
+        /// <value>The contact email.</value>
+        public string ContactEmail => GetMetadata(AssemblyMetadataKeys.ContactEmail, string.Empty);
+
+        /// <summary>Gets the support email.</summary>
+        /// <value>The support email.</value>
+        public string SupportEmail => GetMetadata(AssemblyMetadataKeys.SupportEmail, string.Empty);
+
+        /// <summary>Gets the vendor email.</summary>
+        /// <value>The vendor email.</value>
+        public string VendorEmail => GetMetadata(AssemblyMetadataKeys.VendorEmail, string.Empty);
 
         /// <summary>Возвращает название продукта из <see cref="AssemblyProductAttribute"/> либо из имени файла сборки.</summary>
         public string Product { get; }
