@@ -17,6 +17,7 @@
 		<!--metadata-->
 		<HostFamily>TEST</HostFamily>
 		<HostCode>Console</HostCode>
+		<LicenseProduct>$(SolutionName) for Test</LicenseProduct>
 
 	</PropertyGroup>
 	<PropertyGroup>

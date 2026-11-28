@@ -81,6 +81,8 @@
 		<!--Product может быть красивым названием, а ProductFamily удобно использовать программно.-->
 		<AssemblyMetadata Include="ProductFamily" Value="$(SolutionName)$(HostCode)"/>
 		<AssemblyMetadata Include="Vendor" Value="$(Vendor)"/>
+		<!-- идентификатор продукта -->
+		<AssemblyMetadata Include="LicenseProduct" Value="$(LicenseProduct)"/>
 	</ItemGroup>
 	<!-- ================================================================= -->
 	<!-- Дополнительные настройки Release                                  -->
