@@ -356,6 +356,10 @@ namespace dRz.Infrastructure.Infrastructure
         /// <value>Имя файла package.</value>
         public string? PackageFileName { get; }
 
+        /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
+        /// <value>Идентификатор лицензируемого продукта или <see langword="null"/>, если метаданные не заданы.</value>
+        public string? LicensedProduct => GetMetadata(AssemblyMetadataKeys.LicensedProduct);
+
         /// <summary>Возвращает название продукта из <see cref="AssemblyProductAttribute"/> либо из имени файла сборки.</summary>
         public string Product { get; }
 
