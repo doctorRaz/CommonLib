@@ -30,7 +30,13 @@ namespace dRz.Infrastructure.Infrastructure
         #region Public Constructors
 
         /// <summary>Инициализирует сведения об операционной системе, используя данные среды выполнения и реестра Windows.</summary>
-        /// <remarks>Если данные реестра недоступны, сохраняются базовые значения и <see cref="IsFallback"/> остаётся равным <see langword="true"/>.</remarks>
+        /// <remarks>
+        /// Базовые значения берутся из среды выполнения. Если ключ реестра Windows
+        /// доступен, <see cref="IsFallback"/> устанавливается в <see langword="false"/>,
+        /// даже если отдельные значения в ключе отсутствуют и для них сохранены значения по умолчанию.
+        /// Если ключ недоступен или при чтении возникает ошибка, <see cref="IsFallback"/> остаётся
+        /// равным <see langword="true"/>.
+        /// </remarks>
         public SysInfo()
         {
             // Устанавливаем базовые значения через Environment (служит дефолтом)
@@ -109,7 +115,10 @@ namespace dRz.Infrastructure.Infrastructure
         /// <summary>Возвращает тип установки Windows, например клиентскую или серверную.</summary>
         public string InstallationType { get; init; } = "Unknown";
 
-        /// <summary>Указывает, что сведения из реестра не были получены и используются базовые значения.</summary>
+        /// <summary>
+        /// Указывает, удалось ли открыть ключ реестра Windows для уточнения сведений об ОС.
+        /// Значение <see langword="false"/> не гарантирует, что каждое отдельное значение было найдено.
+        /// </summary>
         public bool IsFallback { get; init; }
 
         /// <summary>Возвращает версию операционной системы, включая номер сборки и ревизию.</summary>
@@ -123,7 +132,10 @@ namespace dRz.Infrastructure.Infrastructure
         public string ProductName { get; init; } = "Windows";
 
         //public string RamTotalGb => _ramTotal ??= GetRamTotal();
-        /// <summary>Возвращает общий объём оперативной памяти в гигабайтах в текстовом формате.</summary>
+        /// <summary>
+        /// Возвращает общий объём оперативной памяти в гигабайтах в текстовом формате.
+        /// Если WMI недоступен или не возвращает числовое значение, результатом будет <c>0.0 GB</c>.
+        /// </summary>
         public string RamTotalGb => _ramTotal.Value;
 
         /// <summary>Возвращает версию операционной системы в строковом формате.</summary>
