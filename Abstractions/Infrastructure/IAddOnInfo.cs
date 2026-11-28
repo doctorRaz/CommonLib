@@ -98,7 +98,7 @@ namespace dRz.Abstractions.Infrastructure
 
         /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
         /// <value>Идентификатор лицензируемого продукта или <see langword="null"/>, если метаданные не заданы.</value>
-        string? LicensedProduct { get; }
+        string? LicenseProduct { get; }
 
         /// <summary>Возвращает AssemblyProductAttribute.</summary>
         string Product { get; }
