@@ -1,7 +1,7 @@
-﻿using dRz.Abstractions.Logger;
+﻿using dRz.Abstractions;
+using dRz.Abstractions.Logger;
 using dRz.Abstractions.Services.Message;
 using dRz.Abstractions.Settings;
-using dRz.Abstractions.Updater;
 using dRz.Updater.Models;
 using dRz.Updater.Services;
 using dRz.Updater.Services.SevenZip;
@@ -31,6 +31,7 @@ namespace dRz.Updater
         /// </summary>
         /// <param name="messageServices">Сервис сообщений.</param>
         /// <param name="promptService">Сервис интерактивных запросов.</param>
+        /// <param name="mcNotificatorMessage">Сервис уведомлений mcNotificator.</param>
         /// <param name="loggerFactory">Фабрика логгеров.</param>
         /// <param name="updateSettings">Настройки обновления, принадлежащие основному аддону.</param>
         public UpdateManager(

@@ -1,7 +1,7 @@
+using dRz.Abstractions;
 using dRz.Abstractions.Logger;
 using dRz.Abstractions.Services.Message;
 using dRz.Abstractions.Settings;
-using dRz.Abstractions.Updater;
 using dRz.Settings;
 using Moq;
 using NUnit.Framework;

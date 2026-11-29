@@ -1,4 +1,4 @@
-namespace dRz.Abstractions.Updater
+namespace dRz.Abstractions
 {
     /// <summary>Результат проверки и установки обновления.</summary>
     public enum UpdateResult
