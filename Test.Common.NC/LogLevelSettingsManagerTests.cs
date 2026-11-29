@@ -311,7 +311,7 @@ namespace dRz.Test.Common.NC
         public void ManageLevel_WhenFileNameIsNull_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(
-                () => CreateManager().ManageLevel(_directory, null, "уровня логирования", "Info"));
+                () => CreateManager().ManageLevel(_directory, null!, "уровня логирования", "Info"));
         }
 
         /// <summary>
