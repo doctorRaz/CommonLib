@@ -333,7 +333,7 @@ namespace dRz.Test.Common.NC
         public void ManageLevel_WhenSettingNameIsNull_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(
-                () => CreateManager().ManageLevel(_directory, "logger.level", null, "Info"));
+                () => CreateManager().ManageLevel(_directory, "logger.level", null!, "Info"));
         }
 
         /// <summary>
@@ -354,7 +354,7 @@ namespace dRz.Test.Common.NC
         [Test]
         public void Constructor_WhenMessageIsNull_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new LogLevelSettingsManager(null, _prompt));
+            Assert.Throws<ArgumentNullException>(() => new LogLevelSettingsManager(null!, _prompt));
         }
 
         /// <summary>
@@ -363,7 +363,7 @@ namespace dRz.Test.Common.NC
         [Test]
         public void Constructor_WhenPromptIsNull_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new LogLevelSettingsManager(_message.Object, null));
+            Assert.Throws<ArgumentNullException>(() => new LogLevelSettingsManager(_message.Object, null!));
         }
 
         /// <summary>
@@ -372,7 +372,7 @@ namespace dRz.Test.Common.NC
         [Test]
         public void GetEffectiveLogLevel_WhenLoggerIsNull_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => LogLevelSettingsManager.GetEffectiveLogLevel(null));
+            Assert.Throws<ArgumentNullException>(() => LogLevelSettingsManager.GetEffectiveLogLevel(null!));
         }
 
         /// <summary>
