@@ -380,7 +380,6 @@ namespace dRz.NC
             {
                 _isTerminating = true;
                 UpdateAsync.SetManualCheckHandler(null);
-                _logger?.Trace($"{nameof(EntryPoint)}: Terminate");
 
                 try
                 {
@@ -436,6 +435,8 @@ namespace dRz.NC
                     // очищена после отмены либо установки; другие активные экземпляры не затрагиваются.
                     try
                     {
+                        _logger?.Trace($"{nameof(EntryPoint)}: Terminate");
+
                         _updateAsync?.CleanupStaleTemporaryDirectories();
                     }
                     catch (Exception ex)
