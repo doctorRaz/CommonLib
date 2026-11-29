@@ -411,7 +411,7 @@ namespace dRz.NC
                                     installed.Request.CurrentVersion.ToString(),
                                     installed.Update.Version.ToVersion().ToString(),
                                     message,
-                                    _logger);
+                                    _logger!);
                             }
                         }
 
