@@ -21,7 +21,7 @@ namespace dRz.Common.NC.Infrastructure
 
         #region Public Properties
 
-        /// <summary>Список зарегистрированных аддонов.</summary>
+        /// <summary>Реестр сведений о зарегистрированных аддонах.</summary>
         public static IAddOnInfoRegistry AddOnInfoRegistry => Services.Get<IAddOnInfoRegistry>();
 
         /// <summary>Сведения о сборке аддона.</summary>
@@ -57,7 +57,7 @@ namespace dRz.Common.NC.Infrastructure
         /// <summary>Настройки аддона.</summary>
         public static IAddonSettings AddonSettings => Services.Get<IAddonSettings>();
 
-        /// <summary>Зарегистрированные сервисы аддона.</summary>
+        /// <summary>Предоставляет доступ к сервисам, зарегистрированным для аддона.</summary>
         /// <exception cref="InvalidOperationException">Контекст ещё не инициализирован.</exception>
         public static IAddOnServices Services =>
             _services ?? throw new InvalidOperationException("AddOnContext is not initialized.");

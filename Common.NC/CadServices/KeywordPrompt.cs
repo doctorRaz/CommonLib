@@ -11,13 +11,15 @@ namespace dRz.Common.NC.CadServices
     public static class KeywordPrompt
     {
         /// <summary>
-        /// Показывает список ключевых слов и возвращает связанное с выбранным словом значение.
+        /// Показывает список ключевых слов и возвращает значение, связанное с выбранным вариантом.
+        /// Если разрешён пустой ввод и задан вариант по умолчанию, при нажатии Enter возвращает его значение.
         /// </summary>
         /// <param name="doc">Документ, в котором выполняется команда.</param>
-        /// <param name="optionsList">Варианты выбора.</param>
+        /// <param name="optionsList">Варианты выбора для отображения.</param>
         /// <param name="message">Текст запроса.</param>
         /// <param name="allowNone">Разрешает принять значение по умолчанию при нажатии Enter.</param>
-        /// <returns>Значение выбранного ключевого слова или <see langword="null"/>, если ввод отменён или не распознан.</returns>
+        /// <returns>Связанное значение; <see langword="null"/>, если ввод отменён, не распознан или принят пустой ввод без значения по умолчанию.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="doc"/> или <paramref name="optionsList"/> равен <see langword="null"/>.</exception>
         public static Enum? GetAnswer(
             Document doc,
             IReadOnlyList<KeywordOption> optionsList,

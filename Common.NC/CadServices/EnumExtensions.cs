@@ -14,10 +14,10 @@ namespace dRz.Common.NC.CadServices
         private static readonly ConcurrentDictionary<string, string> DisplayNameCache = new ConcurrentDictionary<string, string>();
 
         /// <summary>
-        /// Displays the name.
+        /// Возвращает отображаемое название значения перечисления.
         /// </summary>
-        /// <param name="value">The value.</param>
-        /// <returns></returns>
+        /// <param name="value">Значение перечисления.</param>
+        /// <returns>Текст из <see cref="DescriptionAttribute"/>, если он задан; иначе имя значения перечисления.</returns>
         public static string DisplayName(this Enum value)
         {
             string key = $"{value.GetType().FullName}.{value}";

@@ -8,14 +8,14 @@ namespace dRz.Common.NC.CadServices
     public class KeywordOption
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeywordOption"/> class.
+        /// Создаёт вариант выбора с явно заданными глобальным и локальным именами.
         /// </summary>
-        /// <param name="globalName">Name of the global.</param>
-        /// <param name="localName">Name of the local.</param>
-        /// <param name="answer">The answer.</param>
-        /// <param name="isDefault">if set to <c>true</c> [is default].</param>
-        /// <param name="isVisible">if set to <c>true</c> [is visible].</param>
-        /// <param name="isEnabled">if set to <c>true</c> [is enabled].</param>
+        /// <param name="globalName">Глобальное имя ключевого слова, используемое CAD-хостом.</param>
+        /// <param name="localName">Локализованное имя ключевого слова.</param>
+        /// <param name="answer">Значение перечисления, связанное с вариантом.</param>
+        /// <param name="isDefault">Указывает, является ли вариант значением по умолчанию.</param>
+        /// <param name="isVisible">Указывает, отображается ли вариант в списке.</param>
+        /// <param name="isEnabled">Указывает, доступен ли вариант для выбора.</param>
         public KeywordOption(string globalName,
                         string localName,
                         Enum answer,
@@ -35,13 +35,13 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeywordOption"/> class.
+        /// Создаёт вариант выбора с заданным глобальным именем и именами, полученными из значения перечисления.
         /// </summary>
-        /// <param name="globalName">Name of the global.</param>
-        /// <param name="answer">The answer.</param>
-        /// <param name="isDefault">if set to <c>true</c> [is default].</param>
-        /// <param name="isVisible">if set to <c>true</c> [is visible].</param>
-        /// <param name="isEnabled">if set to <c>true</c> [is enabled].</param>
+        /// <param name="globalName">Глобальное имя ключевого слова, используемое CAD-хостом.</param>
+        /// <param name="answer">Значение перечисления; его описание используется как локальное и отображаемое имя, если задано.</param>
+        /// <param name="isDefault">Указывает, является ли вариант значением по умолчанию.</param>
+        /// <param name="isVisible">Указывает, отображается ли вариант в списке.</param>
+        /// <param name="isEnabled">Указывает, доступен ли вариант для выбора.</param>
         public KeywordOption(string globalName,
                         Enum answer,
                         bool isDefault = false,
@@ -61,12 +61,12 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeywordOption"/> class.
+        /// Создаёт вариант выбора, используя значение перечисления для глобального имени и его описание для отображения.
         /// </summary>
-        /// <param name="answer">The answer.</param>
-        /// <param name="isDefault">if set to <c>true</c> [is default].</param>
-        /// <param name="isVisible">if set to <c>true</c> [is visible].</param>
-        /// <param name="isEnabled">if set to <c>true</c> [is enabled].</param>
+        /// <param name="answer">Значение перечисления; его описание используется как локальное и отображаемое имя, если задано.</param>
+        /// <param name="isDefault">Указывает, является ли вариант значением по умолчанию.</param>
+        /// <param name="isVisible">Указывает, отображается ли вариант в списке.</param>
+        /// <param name="isEnabled">Указывает, доступен ли вариант для выбора.</param>
         public KeywordOption(Enum answer,
                         bool isDefault = false,
                         bool isVisible = true,
@@ -85,10 +85,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets the name of the global.
+        /// Возвращает или задаёт глобальное имя ключевого слова.
         /// </summary>
         /// <value>
-        /// The name of the global.
+        /// Имя, используемое CAD-хостом для идентификации варианта.
         /// </value>
         public string GlobalName
         {
@@ -97,10 +97,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets the name of the local.
+        /// Возвращает или задаёт локальное имя ключевого слова.
         /// </summary>
         /// <value>
-        /// The name of the local.
+        /// Локализованное имя варианта.
         /// </value>
         public string LocalName
         {
@@ -109,10 +109,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets the display name.
+        /// Возвращает или задаёт отображаемое имя ключевого слова.
         /// </summary>
         /// <value>
-        /// The display name.
+        /// Имя, показываемое пользователю.
         /// </value>
         public string DisplayName
         {
@@ -121,10 +121,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether this instance is default.
+        /// Возвращает или задаёт признак того, что вариант является значением по умолчанию.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if this instance is default; otherwise, <c>false</c>.
+        ///   <see langword="true"/>, если вариант выбран по умолчанию; иначе <see langword="false"/>.
         /// </value>
         public bool IsDefault
         {
@@ -133,10 +133,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether this instance is visible.
+        /// Возвращает или задаёт признак отображения варианта пользователю.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if this instance is visible; otherwise, <c>false</c>.
+        ///   <see langword="true"/>, если вариант отображается; иначе <see langword="false"/>.
         /// </value>
         public bool IsVisible
         {
@@ -145,10 +145,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether this instance is enabled.
+        /// Возвращает или задаёт признак доступности варианта для выбора.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if this instance is enabled; otherwise, <c>false</c>.
+        ///   <see langword="true"/>, если вариант доступен для выбора; иначе <see langword="false"/>.
         /// </value>
         public bool IsEnabled
         {
@@ -157,10 +157,10 @@ namespace dRz.Common.NC.CadServices
         }
 
         /// <summary>
-        /// Gets or sets the answer.
+        /// Возвращает или задаёт значение перечисления, связанное с вариантом.
         /// </summary>
         /// <value>
-        /// The answer.
+        /// Значение ответа или <see langword="null"/>, если оно не задано.
         /// </value>
         public Enum? Answer
         {
