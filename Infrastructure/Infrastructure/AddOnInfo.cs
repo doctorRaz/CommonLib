@@ -432,20 +432,21 @@ namespace dRz.Infrastructure.Infrastructure
         /// <returns>Многострочная строка с идентификаторами, версиями, путями и метаданными сборки.</returns>
         public string ToLongString()
         {
-            return @$"{Product} v{RunningVersion}
+            return @$"addon: {Product}
   ProductTitle: {ProductTitle}
-  Product: {Product}
+  Trademark: {Trademark}
+  Copyright: {Copyright}
+  Description: {Description}
   ProductTitlePrefix: {ProductTitlePrefix}
   HostFamily: {HostFamily}
+  HostCode: {HostCode}
   ProductFamily: {ProductFamily}
-  RunningVersion: {RunningVersion}
-  InformationalVersion: {InformationalVersion}
-  FileName: {FileName}
+  LicenseProduct: {LicenseProduct}
   File: {AssemblyPath}
-  AssemblyDirectory: {AssemblyDirectory}
-  Copyright:{Copyright}
-  Description: {Description}
   FileVersion: {FileVersion}
+  InformationalVersion: {InformationalVersion}
+  RunningVersion: {RunningVersion}
+  InstalledVersion: {InstalledVersion}
   BuildDate: {BuildDate}
   ";
         }

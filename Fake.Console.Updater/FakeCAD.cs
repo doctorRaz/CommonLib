@@ -66,20 +66,17 @@ namespace dRz.Fake.Console.Updater
         //[STAThread]
         private static void Main(string[] args)
         {
-            //AddOnRuntime.AddOnCompositionRoot root = ConteinerCtx.Run();
-
-            //IAddOnInfo addInf = AddOnContext.AddOnInfo;
-
             FakeCAD fakeCad = new FakeCAD();
 
-            fakeCad._msg.InfoMessage($"LicenseProduct: {fakeCad._addonInfo.LicenseProduct}");
-
             fakeCad.SelectShowCommandInfoOnStartup();
+
             fakeCad.SelectUpdateMode();
+
             fakeCad.SelectUpdateCheckInterval();
 
             // Проверяем управление файлами переопределения уровней логирования.
             fakeCad.SelectLogLevel();
+
             fakeCad.SelectDiagnosticMode();
 
             _ = ConsoleReadKey(fakeCad._msg, fakeCad._sw);

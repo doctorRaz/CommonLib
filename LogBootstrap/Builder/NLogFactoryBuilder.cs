@@ -100,8 +100,7 @@ namespace dRz.LogBootstrap.Builder
                     new XmlAttribute("level", "${level:uppercase=true}"),
                     new XmlAttribute("logger", "${logger}"),
                     new XmlAttribute("pid", "${processid}"),
-                    new XmlAttribute("fullName", "${processname:fullName=true}"),
-                },
+                   },
 
                 Elements =
                 {
