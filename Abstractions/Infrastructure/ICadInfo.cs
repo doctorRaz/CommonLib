@@ -3,66 +3,66 @@
 namespace dRz.Abstractions.Infrastructure
 {
     /// <summary>
-    /// Info CAd host
+    /// Предоставляет сведения о CAD-хосте, в процессе которого загружено приложение.
     /// </summary>
     public interface ICadInfo : IStringConvertible
     {
         #region Public Properties
 
-        /// <summary>Gets the name of the company.</summary>
-        /// <value>The name of the company.</value>
+        /// <summary>Возвращает название компании — разработчика CAD-приложения.</summary>
+        /// <value>Название компании либо пустая строка, если сведения недоступны.</value>
         string CompanyName { get; }
 
-        /// <summary>Gets the copyright.</summary>
-        /// <value>The copyright.</value>
+        /// <summary>Возвращает сведения об авторских правах CAD-приложения.</summary>
+        /// <value>Текст сведений об авторских правах либо пустая строка, если данные недоступны.</value>
         string Copyright { get; }
 
-        /// <summary>Gets the executable path.</summary>
-        /// <value>The executable path.</value>
+        /// <summary>Возвращает полный путь к исполняемому файлу CAD-процесса.</summary>
+        /// <value>Путь к файлу либо пустая строка, если сведения недоступны.</value>
         string ExePath { get; }
 
-        /// <summary>Gets the file description.</summary>
-        /// <value>The file description.</value>
+        /// <summary>Возвращает описание исполняемого файла CAD-приложения.</summary>
+        /// <value>Описание файла либо пустая строка, если сведения недоступны.</value>
         string FileDescription { get; }
 
-        /// <summary>Gets the name of the file.</summary>
-        /// <value>The name of the file.</value>
+        /// <summary>Возвращает имя исполняемого файла CAD-приложения.</summary>
+        /// <value>Имя файла либо пустая строка, если сведения недоступны.</value>
         string FileName { get; }
 
-        /// <summary>Gets the file version.</summary>
-        /// <value>The file version.</value>
+        /// <summary>Возвращает версию исполняемого файла CAD-приложения.</summary>
+        /// <value>Версия файла либо версия по умолчанию, если сведения недоступны.</value>
         Version FileVersion { get; }
 
-        /// <summary>Gets the host architecture.</summary>
-        /// <value>The host architecture.</value>
+        /// <summary>Возвращает разрядность процесса CAD-хоста.</summary>
+        /// <value>Строка <c>X64</c> или <c>X32</c>.</value>
         string HostArchitecture { get; }
 
-        /// <summary>Gets the install directory.</summary>
-        /// <value>The install directory.</value>
+        /// <summary>Возвращает каталог установки CAD-приложения.</summary>
+        /// <value>Путь к каталогу либо пустая строка, если сведения недоступны.</value>
         string InstallDirectory { get; }
 
         /// <summary>
-        /// Gets a value indicating whether [is64 bit process].
+        /// Указывает, является ли текущий процесс 64-разрядным.
         /// </summary>
-        /// <value><c>true</c> if [is64 bit process]; otherwise, <c>false</c>.</value>
+        /// <value><see langword="true"/>, если процесс 64-разрядный; иначе <see langword="false"/>.</value>
         bool Is64BitProcess { get; }
 
-        /// <summary>Gets a value indicating whether this instance is fallback.</summary>
+        /// <summary>Указывает, что сведения о CAD-приложении удалось получить не полностью.</summary>
         /// <value>
-        ///   <c>true</c> if this instance is fallback; otherwise, <c>false</c>.
+        ///   <see langword="true"/>, если использованы значения по умолчанию; иначе <see langword="false"/>.
         /// </value>
         bool IsFallback { get; }
 
-        /// <summary>Gets the original filename.</summary>
-        /// <value>The original filename.</value>
+        /// <summary>Возвращает исходное имя файла из сведений о версии исполняемого файла.</summary>
+        /// <value>Исходное имя файла либо пустая строка, если сведения недоступны.</value>
         string OriginalFilename { get; }
 
-        /// <summary>Gets the name of the product.</summary>
-        /// <value>The name of the product.</value>
+        /// <summary>Возвращает название продукта CAD-приложения.</summary>
+        /// <value>Название продукта либо значение по умолчанию, если сведения недоступны.</value>
         string ProductName { get; }
 
-        /// <summary>Gets the product version.</summary>
-        /// <value>The product version.</value>
+        /// <summary>Возвращает версию продукта CAD-приложения.</summary>
+        /// <value>Версия продукта либо версия по умолчанию, если сведения недоступны.</value>
         Version ProductVersion { get; }
 
         #endregion Public Properties
