@@ -12,7 +12,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-
 #if NC
 
 using App = HostMgd.ApplicationServices;
@@ -259,9 +258,9 @@ namespace dRz.NC
         {
             try
             {
-                _logger.Trace(_addOnInfo.ToLongString());
-                _logger.Trace(_cadInfo.ToLongString());
-                _logger.Trace(_sysInfo.ToLongString());
+                _logger.Info(_addOnInfo.ToLongString());
+                _logger.Info(_cadInfo.ToLongString());
+                _logger.Info(_sysInfo.ToLongString());
 
                 _message.InfoMessage($"Hello {_addOnInfo.ToShortString()} for {_cadInfo}");
 
