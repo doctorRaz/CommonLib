@@ -121,9 +121,13 @@ public class CadInfo : ICadInfo
        $"{ProductVersion} {FileVersion} [{HostArchitecture}]";
 
     private string _longString =>
-       $"{(IsFallback ? "CAD (fallback):" : "CAD:")}" +
-       $"{(string.IsNullOrWhiteSpace(FileDescription) ? ProductName : FileDescription)}" +
-       $"{ProductVersion} {FileVersion} [{HostArchitecture}] CompanyName:{CompanyName} Copyright:{Copyright} Product:{ProductName}";
+       $"{(IsFallback ? "CAD (fallback):" : "CAD:")} {(string.IsNullOrWhiteSpace(FileDescription) ? ProductName : FileDescription)}\n" +
+       $"ProductVersion: {ProductVersion}\n" +
+       $"FileVersion: {FileVersion} [{HostArchitecture}]\n" +
+       $"CompanyName:{CompanyName}\n" +
+       $"Copyright:{Copyright}\n" +
+       $"Product:{ProductName}\n" +
+       $"ExePath: {ExePath}";
 
     private string _shortString =>
        $"{(IsFallback ? "CAD (fallback):" : "CAD:")}" +
