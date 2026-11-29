@@ -3,7 +3,7 @@ using dRz.AddOnRuntime;
 using dRz.Common.NC.Infrastructure;
 using System;
 
-namespace dRz.Test.Console.Updater
+namespace dRz.Fake.Console.Updater
 {
     /// <summary>
     /// Создаёт composition root консольного теста.

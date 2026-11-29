@@ -8,15 +8,21 @@ using Forms = System.Windows.Forms;
 
 namespace dRz.Infrastructure.Services.Message
 {
-    /// <summary>Оконная реализация обычных и интерактивных сообщений.</summary>
+    /// <summary>Оконная реализация обычных сообщений и интерактивных диалогов.</summary>
+    /// <remarks>
+    /// Перед показом сообщения сервис пытается активировать окно CAD-хоста.
+    /// Обычные сообщения отображаются через WPF <see cref="MessageBox"/> без явного владельца.
+    /// Интерактивные диалоги отображаются через WinForms и используют HWND окна CAD-хоста
+    /// в качестве владельца, если дескриптор был получен при создании сервиса.
+    /// </remarks>
     public class WindowMessageService : IWindowMessageService
     {
         private readonly string _productTitlePrefix;
         private readonly IntPtr _cadWindowHandle;
 
-        /// <summary>Создаёт оконный сервис сообщений с привязкой диалогов к окну CAD-приложения.</summary>
+        /// <summary>Создаёт оконный сервис сообщений.</summary>
         /// <param name="productTitlePrefix">Префикс заголовка окна, обычно содержащий название и версию продукта.</param>
-        /// <param name="handleProvider">Поставщик дескриптора главного окна CAD-приложения.</param>
+        /// <param name="handleProvider">Поставщик дескриптора главного окна CAD-приложения; его значение сохраняется при создании сервиса.</param>
         public WindowMessageService(string productTitlePrefix, IWindowHandleProvider handleProvider)
         {
             _productTitlePrefix = productTitlePrefix;

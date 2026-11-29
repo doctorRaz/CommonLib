@@ -1,5 +1,5 @@
 using System;
-using dRz.Abstractions.Updater;
+using dRz.Abstractions;
 
 namespace dRz.Updater.Services
 {

@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 
 namespace dRz.Abstractions.Infrastructure
 {
-    /// <summary>Информация о сборке </summary>
+    /// <summary>Предоставляет сведения о сборке аддона: идентификации, версиях, метаданных и расположении.</summary>
     public interface IAddOnInfo : IStringConvertible
     {
-        #region Public Properties
-
         /// <summary>Возвращает каталог общих данных компании.</summary>
         /// <value>Каталог для данных, общих для всех продуктов компании.</value>
         string CompanyDataDirectory { get; }
@@ -16,57 +15,52 @@ namespace dRz.Abstractions.Infrastructure
         /// <value>Каталог для данных, относящихся к текущему продукту.</value>
         string ProductDataDirectory { get; }
 
-        /// <summary>Gets the company.</summary>
-        /// <value>The company.</value>
+        /// <summary>Возвращает название компании — разработчика сборки.</summary>
+        /// <value>Значение <see cref="AssemblyCompanyAttribute"/>; конкретное значение по умолчанию зависит от реализации.</value>
         string Company { get; }
 
-        /// <summary>Возвращает путь к корневому каталогу ад дона где находится package</summary>
-        /// <value>путь к корневому каталогу ад дона</value>
+        /// <summary>Возвращает товарный знак, указанный для сборки.</summary>
+        /// <value>Значение <see cref="AssemblyTrademarkAttribute"/>; конкретное значение по умолчанию зависит от реализации.</value>
+        string Trademark { get; }
+
+        /// <summary>Возвращает каталог, используемый как корневой каталог аддона для операций с пакетом.</summary>
+        /// <value>Каталог пакета, если его расположение распознано реализацией; в противном случае — каталог сборки.</value>
         string PackageDirectory { get; }
 
         /// <summary>Возвращает имя файла package.</summary>
         /// <value>Имя файла package.</value>
         string? PackageFileName { get; }
 
-        /// <summary>Gets a value indicating whether this instance has package.</summary>
-        /// <value>
-        ///   <c>true</c> if this instance has package; otherwise, <c>false</c>.
-        /// </value>
+        /// <summary>Определяет, найден ли файл пакета для аддона.</summary>
+        /// <value><see langword="true"/>, если файл пакета найден; иначе <see langword="false"/>.</value>
         bool HasPackage { get; }
 
-        /// <summary>
-        /// Определяет, находится ли аддон в каталоге продукта.
-        /// </summary>
+        /// <summary>Определяет, подтверждено ли размещение аддона в каталоге продукта.</summary>
+        /// <value><see langword="true"/>, если найденный файл пакета находится непосредственно в родительском каталоге сборки, а имя этого каталога начинается с имени продукта; иначе <see langword="false"/>.</value>
         bool IsProductDirectory { get; }
 
-        /// <summary>
-        /// Определяет, подтверждено ли локальное расположение основной сборки аддона.
-        /// </summary>
-        /// <value>
-        /// <see langword="true"/>, если расположение достоверно определено как локальное;
-        /// иначе <see langword="false"/>, если путь сетевой или тип расположения не удалось определить.
-        /// </value>
+        /// <summary>Определяет, подтверждено ли локальное расположение основной сборки аддона.</summary>
+        /// <value><see langword="true"/>, если расположение достоверно определено как локальное; <see langword="false"/>, если путь сетевой или тип расположения не удалось определить.</value>
         bool IsNotNetworkPath { get; }
 
-        /// <summary> "Полное Имя" сборки, используется для показа в заголовках диалогов, окон, сообщений </summary>
-        /// <value>"Полное Имя" сборки.</value>
+        /// <summary>Возвращает полное имя сборки, сформированное средой выполнения.</summary>
+        /// <value>Полное имя сборки, включая имя, версию, культуру и сведения о подписи, если они доступны.</value>
         string AssembleFullName { get; }
 
-        /// <summary> Возвращает директорию сборки. </summary>
-        /// <value> Директория сборки. </value>
+        /// <summary>Возвращает каталог, содержащий файл сборки.</summary>
+        /// <value>Полный путь к каталогу сборки; если расположение сборки недоступно, значение определяется реализацией.</value>
         string AssemblyDirectory { get; }
 
         /// <summary>Возвращает полный путь к сборке.</summary>
         /// <value>Полный путь к сборке.</value>
         string AssemblyPath { get; }
 
-        /// <summary>Возвращает версию ЗАГРУЖЕННОЙ в ХОСТ сборки.</summary>
-        /// <value>версия сборки.</value>
+        /// <summary>Возвращает версию сборки, загруженной в текущий процесс.</summary>
+        /// <value>Версия из идентификатора загруженной сборки.</value>
         Version RunningVersion { get; }
 
-        /// <summary>Возвращает версию ФАЙЛА сборки, может отличаться от RunningVersion загруженной в ХОСТ.<br/>
-        /// Не обязательно загружена в ХОСТ, копия лежит по тому же пути что и asssemble </summary>
-        /// <value>версия сборки.</value>
+        /// <summary>Возвращает версию сборки, записанной в файле по пути <see cref="AssemblyPath"/>.</summary>
+        /// <value>Версия файла; может отличаться от <see cref="RunningVersion"/>, если файл был заменён после загрузки сборки в процесс.</value>
         Version InstalledVersion { get; }
 
         /// <summary>Возвращает дату-время компиляции сборки.</summary>
@@ -77,52 +71,68 @@ namespace dRz.Abstractions.Infrastructure
         /// <value>Копирайт.</value>
         string Copyright { get; }
 
+        /// <summary>Возвращает контактный адрес электронной почты из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>ContactEmail</c> либо пустая строка, если оно не задано.</value>
+        string ContactEmail { get; }
+
+        /// <summary>Возвращает адрес электронной почты службы поддержки из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>SupportEmail</c> либо пустая строка, если оно не задано.</value>
+        string SupportEmail { get; }
+
+        /// <summary>Возвращает адрес электронной почты поставщика из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>VendorEmail</c> либо пустая строка, если оно не задано.</value>
+        string VendorEmail { get; }
+
         /// <summary>Возвращает описание сборки.</summary>
-        /// <value>The description.</value>
+        /// <value>Значение <see cref="AssemblyDescriptionAttribute"/>; если атрибут отсутствует, конкретное значение по умолчанию зависит от реализации.</value>
         string Description { get; }
 
         /// <summary>Возвращает имя файла сборки без расширения.</summary>
         /// <value>Имя файла сборки без расширения.</value>
         string FileName { get; }
 
-        /// <summary>Возвращает AssemblyFileVersionAttribute.</summary>
+        /// <summary>Возвращает значение атрибута <see cref="AssemblyFileVersionAttribute"/>.</summary>
+        /// <value>Версия файла сборки либо значение по умолчанию, определённое реализацией.</value>
         string FileVersion { get; }
 
-        /// <summary>Возвращает AssemblyInformationalVersionAttribute.</summary>
+        /// <summary>Возвращает значение атрибута <see cref="AssemblyInformationalVersionAttribute"/>.</summary>
+        /// <value>Информационная версия сборки либо значение по умолчанию, определённое реализацией.</value>
         string InformationalVersion { get; }
 
-        /// <summary>Признак, что дата сборки получена из версии.</summary>
+        /// <summary>Определяет, была ли дата сборки вычислена по компонентам версии сборки.</summary>
+        /// <value><see langword="true"/>, если дата получена из версии; иначе <see langword="false"/>.</value>
         bool IsAutoVersion { get; }
 
-        /// <summary>Возвращает AssemblyProductAttribute.</summary>
+        /// <summary>Возвращает идентификатор лицензируемого продукта из метаданных сборки.</summary>
+        /// <value>Значение метаданных <c>LicenseProduct</c>; поведение при отсутствии метаданных определяется реализацией.</value>
+        string LicenseProduct { get; }
+
+        /// <summary>Возвращает название продукта, указанное для сборки.</summary>
+        /// <value>Значение <see cref="AssemblyProductAttribute"/> либо резервное значение, определённое реализацией.</value>
         string Product { get; }
 
-        /// <summary>Возвращает ProductName+HostCode<br/>
-        ///идентификатор приложения в контексте хоста <br/>
-        ///например, для AutoCAD: "SpecSPDSa<br/>
-        ///например, для nanoCAD: "SpecSPDSn<br/>
-        ///не зависит от названия сборки, берется из метадаты<br/>
-        /// </summary>
+        /// <summary>Возвращает идентификатор семейства продукта в контексте CAD-хоста.</summary>
+        /// <remarks>Используется для различения вариантов продукта, предназначенных для разных CAD-хостов. Источник значения и значение по умолчанию определяются реализацией.</remarks>
         string ProductFamily { get; }//
 
-        /// <summary>Возвращает AssemblyTitleAttribute.</summary>
+        /// <summary>Возвращает заголовок сборки.</summary>
+        /// <value>Значение <see cref="AssemblyTitleAttribute"/> либо резервное значение, определённое реализацией.</value>
         string ProductTitle { get; }
 
-        /// <summary>Возвращает ProductName v.RunningVersion.</summary>
+        /// <summary>Возвращает краткий заголовок продукта с версией.</summary>
+        /// <value>Строка, сформированная из заголовка продукта и компонентов версии сборки.</value>
         string ProductTitlePrefix { get; }
 
-        /// <summary>Gets the repository URL.</summary>
-        /// <value>The repository URL.</value>
+        /// <summary>Возвращает URL репозитория проекта.</summary>
+        /// <value>URL, полученный из метаданных сборки либо сформированный реализацией по умолчанию.</value>
         string RepositoryUrl { get; }
 
-        /// <summary>
-        /// Семейство хоста, для которого собрана сборка
-        /// </summary>
+        /// <summary>Возвращает семейство CAD-хоста, для которого предназначена сборка.</summary>
+        /// <value>Значение метаданных <c>HostFamily</c> либо пустая строка, если оно не задано.</value>
         string HostFamily { get; }
 
-        /// <summary>
-        /// Короткий код хоста для условной компиляции, логов и имен файлов
-        /// </summary>
+        /// <summary>Возвращает короткий код CAD-хоста.</summary>
+        /// <value>Значение метаданных <c>HostCode</c> либо пустая строка, если оно не задано.</value>
         string HostCode { get; }
 
         /// <summary>
@@ -136,21 +146,21 @@ namespace dRz.Abstractions.Infrastructure
         /// </summary>
         IEnumerable<KeyValuePair<string, string>> MetadataItems { get; }
 
-        /// <summary>
-        /// Получить значение метаданных.
-        /// </summary>
+        /// <summary>Получает значение метаданных сборки по указанному ключу.</summary>
+        /// <param name="key">Ключ метаданных.</param>
+        /// <returns>Значение метаданных или <see langword="null"/>, если ключ отсутствует.</returns>
         string? GetMetadata(string key);
 
-        /// <summary>
-        /// Получить значение метаданных с заданным значением по умолчанию.
-        /// </summary>
+        /// <summary>Получает значение метаданных сборки по указанному ключу или возвращает значение по умолчанию.</summary>
+        /// <param name="key">Ключ метаданных.</param>
+        /// <param name="defaultValue">Значение, возвращаемое, если ключ отсутствует.</param>
+        /// <returns>Найденное значение или <paramref name="defaultValue"/>.</returns>
         string GetMetadata(string key, string defaultValue);
 
-        /// <summary>
-        /// Попытаться получить значение метаданных.
-        /// </summary>
+        /// <summary>Пытается получить значение метаданных сборки по указанному ключу.</summary>
+        /// <param name="key">Ключ метаданных.</param>
+        /// <param name="value">При успехе содержит найденное значение; иначе <see langword="null"/>.</param>
+        /// <returns><see langword="true"/>, если ключ найден; иначе <see langword="false"/>.</returns>
         bool TryGetMetadata(string key, out string? value);
-
-        #endregion Public Properties
     }
 }

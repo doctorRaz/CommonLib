@@ -10,7 +10,7 @@ using System.IO;
 
 using Sys = System;
 
-namespace dRz.Test.Console.Updater
+namespace dRz.Fake.Console.Updater
 {
     /// <summary>
     /// Предоставляет консольный стенд для проверки сервисов и настроек обновления.
@@ -71,6 +71,8 @@ namespace dRz.Test.Console.Updater
             //IAddOnInfo addInf = AddOnContext.AddOnInfo;
 
             FakeCAD fakeCad = new FakeCAD();
+
+            fakeCad._msg.InfoMessage($"LicenseProduct: {fakeCad._addonInfo.LicenseProduct}");
 
             fakeCad.SelectShowCommandInfoOnStartup();
             fakeCad.SelectUpdateMode();
