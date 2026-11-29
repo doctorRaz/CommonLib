@@ -17,7 +17,7 @@ using System.Reflection;
 
 namespace dRz.AddOnRuntime
 {
-    /// <summary> Наполнение SimpleInjector объектами </summary>
+    /// <summary>Создаёт и настраивает контейнер зависимостей аддона.</summary>
     /// <seealso cref="System.IDisposable" />
     public class AddOnCompositionRoot : IDisposable
     {
@@ -32,9 +32,9 @@ namespace dRz.AddOnRuntime
         #region Public Constructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AddOnCompositionRoot"/> class.
+        /// Создаёт корень композиции и регистрирует инфраструктуру и сервисы аддона.
         /// </summary>
-        /// <param name="addOnAssembly">The add on assembly.</param>
+        /// <param name="addOnAssembly">Сборка аддона, для которой настраивается контейнер.</param>
         public AddOnCompositionRoot(Assembly addOnAssembly)
         {
             _container = new Container();
@@ -58,12 +58,13 @@ namespace dRz.AddOnRuntime
         #region Public Methods
 
         /// <summary>
-        /// Создать скоуп для Scoped-сервисов
+        /// Создаёт область действия для сервисов с временем жизни Scoped.
         /// </summary>
+        /// <returns>Созданная область жизни.</returns>
         public Scope BeginScope() => AsyncScopedLifestyle.BeginScope(_container);
 
         /// <summary>
-        /// Выполняет определяемые приложением задачи, связанные с удалением, высвобождением или сбросом неуправляемых ресурсов.
+        /// Освобождает контейнер и связанные с ним ресурсы.
         /// </summary>
         public void Dispose()
         {
@@ -75,8 +76,11 @@ namespace dRz.AddOnRuntime
         }
 
         /// <summary>
-        /// Получить сервис
+        /// Возвращает зарегистрированный сервис указанного типа.
         /// </summary>
+        /// <typeparam name="TService">Тип требуемого сервиса.</typeparam>
+        /// <returns>Экземпляр зарегистрированного сервиса.</returns>
+        /// <exception cref="ActivationException">Сервис не зарегистрирован или его невозможно создать.</exception>
         public TService Get<TService>() where TService : class
         {
             return _container.GetInstance<TService>();
@@ -86,9 +90,9 @@ namespace dRz.AddOnRuntime
 
         #region Private Methods
 
-        /// <summary>Registers the infrastructure.</summary>
-        /// <param name="container">The container.</param>
-        /// <param name="addOnAssembly">The add on assembly.</param>
+        /// <summary>Регистрирует в контейнере инфраструктурные компоненты аддона.</summary>
+        /// <param name="container">Контейнер зависимостей.</param>
+        /// <param name="addOnAssembly">Сборка аддона, для которой регистрируются сведения.</param>
         private void RegisterInfrastructure(Container container, Assembly addOnAssembly)
         {
             //регистрируемая сборка
@@ -116,8 +120,8 @@ namespace dRz.AddOnRuntime
             container.RegisterSingleton<IAddOnInfo>(() => AddOnInfoProvider.GetOrAdd(addOnAssembly));
         }
 
-        /// <summary>Registers the services.</summary>
-        /// <param name="container">The container.</param>
+        /// <summary>Регистрирует в контейнере сервисы аддона.</summary>
+        /// <param name="container">Контейнер зависимостей.</param>
         private void RegisterServices(Container container)
         {
             container.RegisterSingleton<IWindowHandleProvider, CadWindowProvider>();//IntPtr Handle
