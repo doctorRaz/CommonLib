@@ -1,9 +1,9 @@
-﻿using dRz.Abstractions.Infrastructure;
+﻿using dRz.Abstractions;
+using dRz.Abstractions.Infrastructure;
 using dRz.Abstractions.Logger;
 using dRz.Abstractions.Services;
 using dRz.Abstractions.Services.Message;
 using dRz.Abstractions.Settings;
-using dRz.Abstractions.Updater;
 using dRz.AddOnRuntime;
 using dRz.Common.NC.Infrastructure;
 using dRz.Common.NC.Services.Updater;
@@ -11,6 +11,7 @@ using dRz.Updater.Services;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+
 
 #if NC
 
@@ -410,7 +411,7 @@ namespace dRz.NC
                                     installed.Request.CurrentVersion.ToString(),
                                     installed.Update.Version.ToVersion().ToString(),
                                     message,
-                                    _logger);
+                                    _logger!);
                             }
                         }
 

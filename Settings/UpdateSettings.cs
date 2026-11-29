@@ -1,5 +1,5 @@
+using dRz.Abstractions;
 using dRz.Abstractions.Settings;
-using dRz.Abstractions.Updater;
 using System;
 
 namespace dRz.Settings

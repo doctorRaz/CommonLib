@@ -10,7 +10,7 @@ using System.IO;
 
 using Sys = System;
 
-namespace dRz.Test.Console.Updater
+namespace dRz.Fake.Console.Updater
 {
     /// <summary>
     /// Предоставляет консольный стенд для проверки сервисов и настроек обновления.

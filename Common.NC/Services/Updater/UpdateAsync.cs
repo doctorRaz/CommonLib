@@ -1,8 +1,8 @@
+using dRz.Abstractions;
 using dRz.Abstractions.Infrastructure;
 using dRz.Abstractions.Logger;
 using dRz.Abstractions.Services.Message;
 using dRz.Abstractions.Settings;
-using dRz.Abstractions.Updater;
 using dRz.Updater;
 using dRz.Updater.Services;
 using System;
