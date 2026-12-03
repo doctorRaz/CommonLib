@@ -72,6 +72,7 @@ namespace dRz.AddOnRuntime
             {
                 _container.Dispose();
                 _disposed = true;
+                GC.SuppressFinalize(this);
             }
         }
 
@@ -93,7 +94,7 @@ namespace dRz.AddOnRuntime
         /// <summary>Регистрирует в контейнере инфраструктурные компоненты аддона.</summary>
         /// <param name="container">Контейнер зависимостей.</param>
         /// <param name="addOnAssembly">Сборка аддона, для которой регистрируются сведения.</param>
-        private void RegisterInfrastructure(Container container, Assembly addOnAssembly)
+        private static void RegisterInfrastructure(Container container, Assembly addOnAssembly)
         {
             //регистрируемая сборка
             container.RegisterInstance(addOnAssembly);
@@ -122,7 +123,7 @@ namespace dRz.AddOnRuntime
 
         /// <summary>Регистрирует в контейнере сервисы аддона.</summary>
         /// <param name="container">Контейнер зависимостей.</param>
-        private void RegisterServices(Container container)
+        private static void RegisterServices(Container container)
         {
             container.RegisterSingleton<IWindowHandleProvider, CadWindowProvider>();//IntPtr Handle
 
