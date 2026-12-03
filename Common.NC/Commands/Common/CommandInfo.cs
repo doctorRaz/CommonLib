@@ -18,7 +18,7 @@ namespace dRz.Common.NC.Commands.Common
     public sealed class CommandInfo
     {
         /// <summary>
-        /// Инициализирует новый экземпляр класса <see cref="CmdInfo"/>.
+        /// Выводит список команд текущего продукта и сведения о повторяющихся именах команд.
         /// </summary>
         [Rtm.CommandMethod(CommandPrefix.Value + "_CommandInfo")]
         [Description("Список зарегистрированных команд с описанием")]

@@ -9,11 +9,11 @@ namespace dRz.Abstractions.Logger
     /// </summary>
     public static class LoggerExtensions
     {
-        /// <summary>Logs a debug message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает сообщение уровня отладки с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="message">Текст сообщения.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void DebugCaller(
                         this IDrzLogger logger,
                         string message,
@@ -23,11 +23,11 @@ namespace dRz.Abstractions.Logger
             logger.Debug(FormatCaller(message, memberName, line));
         }
 
-        /// <summary>Logs a trace message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает сообщение трассировочного уровня с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="message">Текст сообщения.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void TraceCaller(
                         this IDrzLogger logger,
                         string message,
@@ -37,11 +37,11 @@ namespace dRz.Abstractions.Logger
             logger.Trace(FormatCaller(message, memberName, line));
         }
 
-        /// <summary>Logs an information message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает информационное сообщение с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="message">Текст сообщения.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void InfoCaller(
                 this IDrzLogger logger,
                 string message,
@@ -51,11 +51,11 @@ namespace dRz.Abstractions.Logger
             logger.Info(FormatCaller(message, memberName, line));
         }
 
-        /// <summary>Logs a warning message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает предупреждение с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="message">Текст сообщения.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void WarnCaller(
                 this IDrzLogger logger,
                 string message,
@@ -65,12 +65,12 @@ namespace dRz.Abstractions.Logger
             logger.Warn(FormatCaller(message, memberName, line));
         }
 
-        /// <summary>Logs an error message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="exception">The exception.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает исключение и необязательное сообщение об ошибке с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="exception">Исключение для записи.</param>
+        /// <param name="message">Дополнительный текст сообщения или <see langword="null"/>.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void ErrorCaller(
                 this IDrzLogger logger,
                 Exception exception,
@@ -81,12 +81,12 @@ namespace dRz.Abstractions.Logger
             logger.Error(FormatCaller(message, memberName, line), exception);
         }
 
-        /// <summary>Logs an error message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="exception">The exception.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает сообщение об ошибке и необязательное исключение с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="message">Текст сообщения.</param>
+        /// <param name="exception">Связанное с сообщением исключение или <see langword="null"/>.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void ErrorCaller(
         this IDrzLogger logger,
         string message,
@@ -97,12 +97,12 @@ namespace dRz.Abstractions.Logger
             logger.Error(FormatCaller(message, memberName, line), exception);
         }
 
-        /// <summary>Logs a fatal message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="exception">The exception.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает критическую ошибку в виде исключения и необязательного сообщения с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="exception">Исключение для записи.</param>
+        /// <param name="message">Дополнительный текст сообщения или <see langword="null"/>.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void FatalCaller(
         this IDrzLogger logger,
         Exception exception,
@@ -113,12 +113,12 @@ namespace dRz.Abstractions.Logger
             logger.Fatal(FormatCaller(message, memberName, line), exception);
         }
 
-        /// <summary>Logs a fatal message with caller information.</summary>
-        /// <param name="logger">The logger.</param>
-        /// <param name="message">The message.</param>
-        /// <param name="exception">The exception.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
+        /// <summary>Записывает сообщение о критической ошибке и необязательное исключение с указанием места вызова.</summary>
+        /// <param name="logger">Регистратор сообщений.</param>
+        /// <param name="message">Текст сообщения.</param>
+        /// <param name="exception">Связанное с сообщением исключение или <see langword="null"/>.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена; по умолчанию подставляется компилятором.</param>
+        /// <param name="line">Номер строки вызова; по умолчанию подставляется компилятором.</param>
         public static void FatalCaller(
         this IDrzLogger logger,
         string message,
@@ -129,11 +129,11 @@ namespace dRz.Abstractions.Logger
             logger.Fatal(FormatCaller(message, memberName, line), exception);
         }
 
-        /// <summary>Formats a message with caller information.</summary>
-        /// <param name="message">The message.</param>
-        /// <param name="memberName">Name of the member.</param>
-        /// <param name="line">The line.</param>
-        /// <returns>Message with the caller information prefix.</returns>
+        /// <summary>Формирует сообщение с префиксом, содержащим сведения о месте вызова.</summary>
+        /// <param name="message">Текст сообщения или <see langword="null"/>.</param>
+        /// <param name="memberName">Имя вызывающего метода или члена.</param>
+        /// <param name="line">Номер строки вызова.</param>
+        /// <returns>Сообщение с префиксом в формате <c>[имя:строка]</c>.</returns>
         internal static string FormatCaller(
                                 string? message,
                                 string memberName,

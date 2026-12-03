@@ -1,20 +1,20 @@
 ﻿namespace dRz.Abstractions.Services.Message
 {
     /// <summary>
-    ///перечисление типов интерфейсов
+    /// Определяет способ отображения пользовательских сообщений.
     /// </summary>
     public enum MessageServiceType
     {
-        /// <summary>если есть активный документ то ком строка, иначе окошко</summary>
+        /// <summary>Выбирает командную строку при наличии активного документа, иначе — окно.</summary>
         Default,
 
-        /// <summary>ком строка</summary>
+        /// <summary>Выводит сообщения в командную строку.</summary>
         CommandLine,
 
-        /// <summary>окошки</summary>
+        /// <summary>Выводит сообщения в окнах.</summary>
         Window,
 
-        /// <summary>мультикад окошко</summary>
+        /// <summary>Выводит сообщения через механизм уведомлений MultiCAD.</summary>
         McNotifi
     }
 }

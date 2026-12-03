@@ -3,16 +3,16 @@
     /// <summary>Предоставляет методы для строкового представления объекта.</summary>
     public interface IStringConvertible
     {
-        /// <summary>Converts to longstring.</summary>
-        /// <returns>long string</returns>
+        /// <summary>Возвращает подробное текстовое представление объекта.</summary>
+        /// <returns>Подробное текстовое представление объекта.</returns>
         string ToLongString();
 
-        /// <summary>Converts to shortstring.</summary>
-        /// <returns>short string</returns>
+        /// <summary>Возвращает краткое текстовое представление объекта.</summary>
+        /// <returns>Краткое текстовое представление объекта.</returns>
         string ToShortString();
 
-        /// <summary>Converts to string.</summary>
-        /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
+        /// <summary>Возвращает основное текстовое представление объекта.</summary>
+        /// <returns>Строка, представляющая текущий объект.</returns>
         string ToString();
     }
 }

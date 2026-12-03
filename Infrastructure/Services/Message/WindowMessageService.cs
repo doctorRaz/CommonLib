@@ -48,7 +48,7 @@ namespace dRz.Infrastructure.Services.Message
         public void ErrorMessage(string message, Exception? ex = null, string title = "", [CallerMemberName] string? caller = null)
         {
             ActivateCadWindow();
-            string text = ex == null ? message : $"{ex}\n{message}";
+            string text = ex == null ? message : $"{message}\n\n{ex}";
             MessageBox.Show(FormatMessage(text, caller),
                 BuildTitle(title), MessageBoxButton.OK, MessageBoxImage.Error);
         }

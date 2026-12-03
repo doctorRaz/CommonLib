@@ -2,59 +2,59 @@
 
 namespace dRz.Abstractions.Infrastructure
 {
-    /// <summary>Информация о системе </summary>
+    /// <summary>Предоставляет сведения об операционной системе и оборудовании компьютера.</summary>
     public interface ISysInfo : IStringConvertible
     {
         #region Public Properties
 
-        /// <summary>Gets the architecture.</summary>
-        /// <value>The architecture.</value>
+        /// <summary>Возвращает разрядность операционной системы.</summary>
+        /// <value>Строка <c>X64</c> или <c>X32</c>.</value>
         string Architecture { get; }
 
-        /// <summary>Gets the build lab.</summary>
-        /// <value>The build lab.</value>
+        /// <summary>Возвращает идентификатор сборки Windows.</summary>
+        /// <value>Значение из реестра Windows или значение по умолчанию.</value>
         string BuildLab { get; }
 
-        /// <summary>Gets the display version.</summary>
-        /// <value>The display version.</value>
+        /// <summary>Возвращает отображаемую версию Windows.</summary>
+        /// <value>Отображаемая версия либо значение по умолчанию.</value>
         string DisplayVersion { get; }
 
-        /// <summary>Gets the edition identifier.</summary>
-        /// <value>The edition identifier.</value>
+        /// <summary>Возвращает идентификатор редакции Windows.</summary>
+        /// <value>Идентификатор редакции либо значение по умолчанию.</value>
         string EditionId { get; }
 
-        /// <summary>Gets the gpu information.</summary>
-        /// <value>The gpu information.</value>
+        /// <summary>Возвращает сведения об обнаруженных графических адаптерах.</summary>
+        /// <value>Текстовое описание адаптеров либо значение по умолчанию, если сведения недоступны.</value>
         string GpuInfo { get; }
 
-        /// <summary>Gets the type of the installation.</summary>
-        /// <value>The type of the installation.</value>
+        /// <summary>Возвращает тип установки Windows.</summary>
+        /// <value>Например, клиентская или серверная установка.</value>
         string InstallationType { get; }
 
-        /// <summary> true = использован fallback (Environment).</summary>
+        /// <summary>Указывает, что сведения получены только из среды выполнения, без уточнения по реестру Windows.</summary>
         /// <value>
-        ///   <c>true</c> if this instance is fallback; otherwise, <c>false</c>.
+        ///   <see langword="true"/>, если использованы только базовые сведения среды выполнения; иначе <see langword="false"/>.
         /// </value>
         bool IsFallback { get; }
 
-        /// <summary>Gets the os version.</summary>
-        /// <value>The os version.</value>
+        /// <summary>Возвращает версию операционной системы, включая номер сборки и ревизию.</summary>
+        /// <value>Версия операционной системы.</value>
         Version OsVersion { get; }
 
-        /// <summary>Gets the name of the processor.</summary>
-        /// <value>The name of the processor.</value>
+        /// <summary>Возвращает название процессора.</summary>
+        /// <value>Название процессора либо значение по умолчанию, если сведения недоступны.</value>
         string ProcessorName { get; }
 
-        /// <summary>Gets the name of the product.</summary>
-        /// <value>The name of the product.</value>
+        /// <summary>Возвращает название операционной системы.</summary>
+        /// <value>Название продукта Windows.</value>
         string ProductName { get; }
 
-        /// <summary>Gets the ram total gb.</summary>
-        /// <value>The ram total gb.</value>
+        /// <summary>Возвращает общий объём оперативной памяти в гигабайтах.</summary>
+        /// <value>Объём памяти в текстовом формате.</value>
         string RamTotalGb { get; }
 
-        /// <summary>Gets the version string.</summary>
-        /// <value>The version string.</value>
+        /// <summary>Возвращает версию операционной системы в виде строки.</summary>
+        /// <value>Строковое представление свойства <see cref="OsVersion"/>.</value>
         string VersionString { get; }
 
         #endregion Public Properties

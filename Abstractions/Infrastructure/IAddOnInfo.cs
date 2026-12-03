@@ -27,8 +27,8 @@ namespace dRz.Abstractions.Infrastructure
         /// <value>Каталог пакета, если его расположение распознано реализацией; в противном случае — каталог сборки.</value>
         string PackageDirectory { get; }
 
-        /// <summary>Возвращает имя файла package.</summary>
-        /// <value>Имя файла package.</value>
+        /// <summary>Возвращает имя файла пакета аддона.</summary>
+        /// <value>Имя файла пакета аддона.</value>
         string? PackageFileName { get; }
 
         /// <summary>Определяет, найден ли файл пакета для аддона.</summary>
@@ -48,7 +48,7 @@ namespace dRz.Abstractions.Infrastructure
         string AssembleFullName { get; }
 
         /// <summary>Возвращает каталог, содержащий файл сборки.</summary>
-        /// <value>Полный путь к каталогу сборки; если расположение сборки недоступно, значение определяется реализацией.</value>
+        /// <value>Полный путь к каталогу сборки либо пустая строка, если путь к сборке недоступен.</value>
         string AssemblyDirectory { get; }
 
         /// <summary>Возвращает полный путь к сборке.</summary>
@@ -63,12 +63,12 @@ namespace dRz.Abstractions.Infrastructure
         /// <value>Версия файла; может отличаться от <see cref="RunningVersion"/>, если файл был заменён после загрузки сборки в процесс.</value>
         Version InstalledVersion { get; }
 
-        /// <summary>Возвращает дату-время компиляции сборки.</summary>
-        /// <value>Дата-время компиляции сборки.</value>
+        /// <summary>Возвращает оценочную дату и время сборки.</summary>
+        /// <value>Дата определяется по компонентам версии, времени изменения файла сборки или текущему времени UTC, если другие сведения недоступны.</value>
         DateTime BuildDate { get; }
 
-        /// <summary>Возвращает информацию о копирайте.</summary>
-        /// <value>Копирайт.</value>
+        /// <summary>Возвращает сведения об авторских правах на сборку.</summary>
+        /// <value>Значение атрибута <see cref="AssemblyCopyrightAttribute"/> либо значение по умолчанию, определённое реализацией.</value>
         string Copyright { get; }
 
         /// <summary>Возвращает контактный адрес электронной почты из метаданных сборки.</summary>

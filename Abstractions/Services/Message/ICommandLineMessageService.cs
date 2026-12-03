@@ -16,12 +16,12 @@ namespace dRz.Abstractions.Services.Message
         /// Пример использования в C#:
         /// <code language="cs">
         /// <![CDATA[
-        /// IMessageService msgService = new MyMessageService();
-        /// msgService.ConsoleMessage("Консольное сообщение");
+        /// ICommandLineMessageService msgService = new MyCommandLineMessageService();
+        /// msgService.ConsoleMessage("Сообщение в командной строке");
         /// ]]>
         /// </code>
         /// </example>
-        /// <remarks>В зависимости от основной CAD-системы реализации может потребоваться обрамлять сообщение символами перевода строки (\n).</remarks>
+        /// <remarks>В зависимости от CAD-хоста может потребоваться обрамить сообщение символами перевода строки (<c>\n</c>).</remarks>
         void ConsoleMessage(string message, string title = "", [CallerMemberName] string? caller = null);
     }
 }
