@@ -72,6 +72,7 @@ namespace dRz.AddOnRuntime
             {
                 _container.Dispose();
                 _disposed = true;
+                GC.SuppressFinalize(this);
             }
         }
 
