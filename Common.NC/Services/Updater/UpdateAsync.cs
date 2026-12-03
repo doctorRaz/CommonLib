@@ -49,7 +49,11 @@ namespace dRz.Common.NC.Services.Updater
         /// <summary>Результат последней синхронной установки.</summary>
         public UpdateResult? LastInstallResult { get; private set; }
 
-        /// <summary>Создаёт координатор обновления.</summary>
+        /// <summary>Создаёт координатор подготовки и установки обновлений.</summary>
+        /// <param name="drzLoggerFactory">Фабрика логгеров.</param>
+        /// <param name="messageService">Сервис вывода сообщений.</param>
+        /// <param name="messagePromptService">Сервис запросов пользовательского выбора.</param>
+        /// <param name="mcNotificatorMessage">Сервис уведомлений MultiCAD.</param>
         public UpdateAsync(IDrzLoggerFactory drzLoggerFactory,
                            IMessageService messageService,
                            IMessagePromptService messagePromptService,
@@ -67,9 +71,13 @@ namespace dRz.Common.NC.Services.Updater
         }
 
         /// <summary>
-        /// Асинхронно проверяет, загружает и распаковывает обновление.
-        /// Установленные файлы не изменяются.
+        /// Асинхронно проверяет наличие обновления, загружает его и подготавливает файлы к установке.
+        /// На этом этапе установленные файлы не изменяются; ошибки и отмена отражаются в состоянии настроек.
         /// </summary>
+        /// <param name="launchMode">Режим запуска проверки обновлений.</param>
+        /// <param name="settings">Настройки аддона и обновлений.</param>
+        /// <param name="addOnInfo">Сведения о сборке, версии и расположении аддона.</param>
+        /// <param name="cancellationToken">Токен отмены операции.</param>
         public async Task PrepareUpdateAsyncRun(UpdateLaunchMode launchMode,
                                                 IAddonSettings settings,
                                                 IAddOnInfo addOnInfo,
@@ -185,6 +193,8 @@ namespace dRz.Common.NC.Services.Updater
         /// Синхронно устанавливает подготовленный пакет и сохраняет результат.
         /// Не выполняет сетевых операций и не показывает пользовательских сообщений.
         /// </summary>
+        /// <returns>Результат попытки установки.</returns>
+        /// <exception cref="InvalidOperationException">Нет подготовленного пакета обновления.</exception>
         public UpdateResult InstallPrepared()
         {
             if (PreparedUpdate is null || _updateManager is null)
@@ -202,7 +212,7 @@ namespace dRz.Common.NC.Services.Updater
             return result;
         }
 
-        /// <summary>Удаляет временные файлы пакета, если завершение хоста отменило установку.</summary>
+        /// <summary>Отбрасывает подготовленный пакет и удаляет его временные файлы, если установка отменена.</summary>
         public void DiscardPrepared()
         {
             if (PreparedUpdate is null || _updateManager is null)
@@ -228,6 +238,9 @@ namespace dRz.Common.NC.Services.Updater
         /// Совместимый метод запуска проверки и подготовки обновления.
         /// Установка выполняется только вызовом <see cref="InstallPrepared"/>.
         /// </summary>
+        /// <param name="launchMode">Режим запуска проверки обновлений.</param>
+        /// <param name="settings">Настройки аддона и обновлений.</param>
+        /// <param name="addOnInfo">Сведения о сборке, версии и расположении аддона.</param>
         public async Task UpdateAsyncRun(
             UpdateLaunchMode launchMode,
             IAddonSettings settings,

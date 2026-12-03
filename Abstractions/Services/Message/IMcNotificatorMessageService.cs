@@ -1,7 +1,7 @@
 ﻿namespace dRz.Abstractions.Services.Message
 {
     /// <summary>
-    /// Сервис сообщений мультикад уведомления
+    /// Предоставляет сервис сообщений с выводом через уведомления MultiCAD.
     /// </summary>
     public interface IMcNotificatorMessageService : IMessageService
     {

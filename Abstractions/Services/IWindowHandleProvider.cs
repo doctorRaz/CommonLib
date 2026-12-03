@@ -2,12 +2,12 @@
 
 namespace dRz.Abstractions.Services
 {
-    /// <summary>Указатель на окно кад </summary>
+    /// <summary>Предоставляет дескриптор окна CAD-хоста.</summary>
     public interface IWindowHandleProvider
     {
         #region Public Properties
 
-        /// <summary> Указатель на окно CAD </summary>
+        /// <summary>Возвращает дескриптор окна CAD-хоста.</summary>
         IntPtr Handle { get; }
 
         #endregion Public Properties

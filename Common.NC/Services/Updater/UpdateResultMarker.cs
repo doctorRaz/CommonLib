@@ -23,7 +23,13 @@ namespace dRz.Common.NC.Services.Updater
             public string Message { get; set; } = string.Empty;
         }
 
-        /// <summary>Атомарно сохраняет итог установки вне каталога заменяемых файлов.</summary>
+        /// <summary>Сохраняет итог установки во временный файл, а затем атомарно заменяет маркер результата.</summary>
+        /// <param name="markerDirectory">Каталог хранения маркера, не затрагиваемый заменой файлов аддона.</param>
+        /// <param name="result">Результат установки.</param>
+        /// <param name="previousVersion">Версия аддона до обновления.</param>
+        /// <param name="newVersion">Версия аддона после обновления.</param>
+        /// <param name="message">Сообщение о результате для показа при следующем запуске.</param>
+        /// <param name="logger">Логгер для регистрации ошибок сохранения и очистки временного файла.</param>
         public static void Write(
             string markerDirectory,
             UpdateResult result,
@@ -59,7 +65,11 @@ namespace dRz.Common.NC.Services.Updater
             }
         }
 
-        /// <summary>Показывает результат предыдущей установки и удаляет обработанный маркер.</summary>
+        /// <summary>Показывает результат предыдущей установки и удаляет маркер после успешной обработки.</summary>
+        /// <param name="markerDirectory">Каталог, в котором находится маркер результата.</param>
+        /// <param name="message">Сервис пользовательских сообщений.</param>
+        /// <param name="mcNotificatorMessageService">Сервис уведомлений MultiCAD.</param>
+        /// <param name="logger">Логгер для регистрации ошибок чтения и показа маркера.</param>
         public static void ReportAndDelete(string markerDirectory,
                                            IMessageService message,
                                            IMcNotificatorMessageService mcNotificatorMessageService,

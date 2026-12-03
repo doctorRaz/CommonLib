@@ -1,20 +1,23 @@
 ﻿namespace dRz.Abstractions.Services
 {
-    /// <summary>Информация о активном документе</summary>
+    /// <summary>Предоставляет сведения об активном документе.</summary>
     public interface IDocumentService
     {
         #region Public Properties
 
-        /// <summary> Имя файла с расширением. Если документа нет, должен генерировать ошибку </summary>
+        /// <summary>Возвращает имя файла активного документа вместе с расширением.</summary>
+        /// <exception cref="NullReferenceException">Активный документ отсутствует.</exception>
         string FileName { get; }
 
-        /// <summary> Имя файла без расширения. Если документа нет, должен генерировать ошибку </summary>
+        /// <summary>Возвращает имя файла активного документа без расширения.</summary>
+        /// <exception cref="NullReferenceException">Активный документ отсутствует.</exception>
         string FileNameNoExtension { get; }
 
-        /// <summary> Полный путь к документу. В случае, если документа нет, должен генерировать ошибку </summary>
+        /// <summary>Возвращает полный путь к активному документу.</summary>
+        /// <exception cref="NullReferenceException">Активный документ отсутствует.</exception>
         string FullPath { get; }
 
-        /// <summary> Активен ли документ </summary>
+        /// <summary>Указывает, есть ли активный документ.</summary>
         bool IsActive { get; }
 
         #endregion Public Properties
