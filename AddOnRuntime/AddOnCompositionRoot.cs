@@ -94,7 +94,7 @@ namespace dRz.AddOnRuntime
         /// <summary>Регистрирует в контейнере инфраструктурные компоненты аддона.</summary>
         /// <param name="container">Контейнер зависимостей.</param>
         /// <param name="addOnAssembly">Сборка аддона, для которой регистрируются сведения.</param>
-        private void RegisterInfrastructure(Container container, Assembly addOnAssembly)
+        private static void RegisterInfrastructure(Container container, Assembly addOnAssembly)
         {
             //регистрируемая сборка
             container.RegisterInstance(addOnAssembly);
