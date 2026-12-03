@@ -123,7 +123,7 @@ namespace dRz.AddOnRuntime
 
         /// <summary>Регистрирует в контейнере сервисы аддона.</summary>
         /// <param name="container">Контейнер зависимостей.</param>
-        private void RegisterServices(Container container)
+        private static void RegisterServices(Container container)
         {
             container.RegisterSingleton<IWindowHandleProvider, CadWindowProvider>();//IntPtr Handle
 
