@@ -404,7 +404,7 @@ namespace dRz.NC
                                     : installed.ErrorMessage ?? "Не удалось установить обновление. Подробности — в журнале PlotSPDS.";
 
                                 UpdateResultMarker.Write(
-                                    _addOnInfo.AssemblyDirectory,
+                                    _addOnInfo.PackageDirectory,
                                     result,
                                     installed.Request.CurrentVersion.ToString(),
                                     installed.Update.Version.ToVersion().ToString(),
